@@ -1,8 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renderiza a área de digitação com palavras', () => {
+  const { container } = render(<App />);
+  expect(screen.getByLabelText('área de digitação')).toBeInTheDocument();
+  expect(container.querySelectorAll('.word').length).toBeGreaterThan(0);
+});
+
+test('mostra os modos de teste', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByText('tempo')).toBeInTheDocument();
+  expect(screen.getByText('palavras')).toBeInTheDocument();
 });

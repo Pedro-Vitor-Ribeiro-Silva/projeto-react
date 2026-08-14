@@ -1,70 +1,54 @@
-# Getting Started with Create React App
+# digita.dev
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Um site de treino de digitação no estilo do [Monkeytype](https://monkeytype.com), feito em React puro — sem bibliotecas extras.
 
-## Available Scripts
+## Funcionalidades
 
-In the project directory, you can run:
+- **Modos de teste**: por tempo (15/30/60/120s) ou por número de palavras (10/25/50/100)
+- **Idiomas**: português e inglês
+- **Modificadores**: pontuação (`@`) e números (`#`)
+- **Feedback letra a letra**: certo, errado, extra e não digitado, com sublinhado nas palavras erradas
+- **Cursor animado** que acompanha a letra atual, com rolagem automática mantendo a linha ativa no meio
+- **Resultado completo**: wpm, raw, precisão, consistência, tempo, contagem de caracteres e gráfico de wpm/raw por segundo com marcação dos erros
+- **Recorde pessoal** por combinação de modo/idioma/modificadores, salvo no navegador
+- **6 temas** (serika dark, dracula, nord, matrix, light, peach), também persistidos
 
-### `npm start`
+## Atalhos
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Tecla | Ação |
+| --- | --- |
+| `Tab` ou `Esc` | reinicia o teste |
+| `Backspace` | apaga uma letra (volta para a palavra anterior se ela estiver errada) |
+| `Ctrl` + `Backspace` | apaga a palavra inteira |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Rodando
 
-### `npm test`
+```bash
+npm install
+npm start     # http://localhost:3000
+npm test      # testes de unidade e integração
+npm run build # build de produção
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Estrutura
 
-### `npm run build`
+```
+src/
+  App.js                    # layout, configuração, temas e recordes
+  hooks/useTypingTest.js    # estado do teste, teclas, cronômetro e cálculo de wpm
+  components/
+    WordsArea.js            # palavras, cursor e rolagem
+    ConfigBar.js            # seleção de modo, idioma e modificadores
+    Results.js              # tela de resultado
+    Chart.js                # gráfico wpm/raw por segundo
+  data/
+    words.js                # listas de palavras e gerador
+    themes.js               # paletas de cores
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Como as métricas são calculadas
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- **wpm** = caracteres corretos ÷ 5 ÷ minutos (o espaço depois de uma palavra correta conta como caractere)
+- **raw** = todos os caracteres digitados ÷ 5 ÷ minutos
+- **precisão** = teclas corretas ÷ total de teclas pressionadas (correções por backspace não apagam o erro)
+- **consistência** = 1 − coeficiente de variação do raw por segundo
